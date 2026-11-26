@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "version": "0.3.8",
-  "date": "2026-11-19",
+  "version": "0.3.9",
+  "date": "2026-11-26",
   "notes": {
-    "vi": "- Windows: bộ cài mới Halo-Setup. Cài cho tài khoản của bạn, không cần quyền quản trị, có trong Start menu và gỡ được\n  từ Cài đặt › Ứng dụng (gỡ luôn hook agent và khởi động cùng Windows). Đang dùng file halo.exe rời: chạy bộ cài rồi\n  xoá file cũ.\n- Cửa sổ cài đặt v2: giao diện mới gọn hơn, thanh bên có icon, nút Lưu chỉ hiện khi có thay đổi, tuỳ chọn Cỡ chữ, chọn\n  font ngay trong trang Theme. Windows: thanh tiêu đề kiểu Windows 11.\n- Chỉnh trong Cài đặt thì island đổi ngay; đóng mà chưa lưu thì Halo hỏi.\n- Đặt island ở bất kỳ đâu dọc cạnh trên màn hình: kéo pill, hoặc chọn Trái / Giữa / Phải.\n- Windows: bấm icon khay mở bảng nhanh (Không làm phiền, ẩn island 5 / 15 / 60 phút, chế độ khi bị che, khởi động\n  lại); menu chuột phải nền tối.\n- \"+ Thêm app\" hiện app nghe nhạc đã cài và đang phát, kèm logo.\n- Gói đăng ký: mỗi gói một công tắc; Windows đọc gói Claude từ app Claude desktop; đăng nhập hết hạn hiện ngay trên\n  dòng.\n- Windows: DeepSeek Harness desktop (Online, tai chờ duyệt).\n- Cập nhật: Windows chặn bản mới (Smart App Control) thì Halo giữ bản đang dùng; báo rõ khi Halo nằm trong thư mục cần\n  quyền quản trị; dấu ✓ trong ghi chú hiện đúng.\n- Sửa: ảnh bìa mất khi đổi app nghe nhạc (Windows); cảnh báo của Orca / Windows Terminal trùng với tai agent được ẩn.",
-    "en": "- Windows: a new Halo-Setup installer. It installs for your account without administrator rights, adds Halo to the\n  Start menu and uninstalls from Settings › Apps (removing agent hooks and autostart too). Using a standalone\n  halo.exe: run the installer, then delete the old file.\n- Settings v2: a cleaner look, a sidebar with icons, Save only when something changed, a Text size option and fonts\n  inside the Theme page. Windows: a Windows 11 title bar.\n- The island follows the Settings window as you change things; closing with unsaved changes asks first.\n- Place the island anywhere along the top edge: drag the pill, or pick Left / Centre / Right.\n- Windows: clicking the tray icon opens a quick panel (Do not disturb, hide the island for 5 / 15 / 60 min, covered\n  mode, restart); the right-click menu is dark.\n- \"+ Add app\" shows the music apps you have installed and playing, with their logos.\n- Subscriptions: one switch each; on Windows the Claude plan is read from the Claude desktop app; an expired sign-in\n  shows on its row.\n- Windows: DeepSeek Harness desktop (Online, approval ears).\n- Updates: when Windows blocks the new version (Smart App Control) Halo keeps the current one; a clear message when Halo\n  sits in a folder that needs administrator rights; ✓ in release notes shows correctly.\n- Fixes: album art lost when switching music apps (Windows); Orca / Windows Terminal alerts repeating an agent's ear\n  are hidden."
+    "vi": "- Island mở rộng có đồng hồ ở giữa hàng trên cùng của mọi tab; đồng hồ trượt cùng tab khi vuốt.\n- Lời bài hát giờ mở ngay trong tab Media: bấm nút \"Lời\" cạnh nút bài sau để xem, bấm lần nữa để về player. Thanh tab\n  không còn tab Lời riêng; đổi bài hoặc bài không có lời thì tự về player.\n- Giao diện Lời gọn hơn: tên bài ở góc trên bên trái, ba dòng lời ở giữa.\n- Header các tab gọn hơn: Media bỏ chữ \"Đang phát\", Clipboard bỏ tiêu đề (thanh tab đã ghi tên); chữ dài được cắt gọn\n  thay vì đè lên nhau.",
+    "en": "- The expanded island shows a clock in the middle of every tab's top row; it slides with the tab when you swipe.\n- Lyrics now open inside the Media tab: press the \"Lyrics\" button next to Next to show them, press it again for the\n  player. There is no separate Lyrics tab any more; a new track or a track without lyrics returns to the player.\n- A cleaner lyrics view: the track name sits top left, three lyric lines in the middle.\n- Tidier tab headers: Media drops \"Now playing\", Clipboard drops its title (the tab bar names it), and long text is\n  shortened instead of overlapping."
   },
-  "page": "https://github.com/juliuss1907/halo-releases/releases/tag/v0.3.8",
+  "page": "https://github.com/juliuss1907/halo-releases/releases/tag/v0.3.9",
   "assets": {
     "linux-x86_64-appimage": {
       "name": "Halo-x86_64.AppImage",
-      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.3.8/Halo-x86_64.AppImage",
-      "size": 10799608,
-      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMvxWhFMS3g+gYz1SaxMcOIKWt9z7WUC5xiGZvgmTKbJhc+X/w40G84t8IuvaTbBhhC6MhHsX9R7Mvbk6xLiHPLQE=\ntrusted comment: halo 0.3.8 linux-x86_64-appimage\nNxR0Hz4FhrQozPgSL70lb0i7WrXU/aDUtU1nsd1qqzOFmbmUqEzVKcwZ5hToByRvCBvzF66JNIf1MxbHzKlyBw==\n"
+      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.3.9/Halo-x86_64.AppImage",
+      "size": 10807800,
+      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMv25K7/Xx3pg0RNQwkErsnUOzUGsXqzX3rwlkqFQULunxzd7UFQ+gY9EBWnsJiJzrg2cGm5MDYx7KSp1v/ju7rgY=\ntrusted comment: halo 0.3.9 linux-x86_64-appimage\n9O2LRgRBcI8v0Rin2l2EOs8ElcPbCAyRp6mLW9JwfLjAlRAKbZnISltV14Nabx6mL5FAJt2IjENNHHfnGSiEAw==\n"
     },
     "windows-x86_64-exe": {
       "name": "halo-x86_64-windows.exe",
-      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.3.8/halo-x86_64-windows.exe",
-      "size": 16079360,
-      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMvxKsZ+msRgWUOFn5tN6Up8rB6AYnWQ24Nc2MEKpCWLV0XFgL3NT6AlITNlhKX/DsCTiOkyJXrDL3XDYvu1Oi8ww=\ntrusted comment: halo 0.3.8 windows-x86_64-exe\njY4H2ETXp7SokGVfhWJxMoMGr0bhZsrmtvJ62ZILYiyxGTV+Z89wVaskqz/oE3tBhWglTCaVkz6KHINE8mK2Dg==\n"
+      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.3.9/halo-x86_64-windows.exe",
+      "size": 16083968,
+      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMv4c8+ouGTyA7Ufodadd9tsBE073YIMkK+10zgkQTImWnRIfmYKT8CAA8JMpBlbqWj4bvDxWX6/BAthPUQxMfVAE=\ntrusted comment: halo 0.3.9 windows-x86_64-exe\n1pq26Urwduw0GPH+GyQsDShZevVGbkDAk2u23oEHEDUPAJsxJBu6hJDR2QtZp3hgGGs8uXBdX1bzaq9n6GhpBA==\n"
     }
   }
 }
