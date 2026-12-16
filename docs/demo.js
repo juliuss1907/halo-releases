@@ -109,6 +109,7 @@
     ai: "M7.5 8h9Q20 8 20 11.5v5q0 3.5-3.5 3.5h-9Q4 20 4 16.5v-5Q4 8 7.5 8M12 3.5V8M9.5 13.5V15m5-1.5V15M2 13v3m20-3v3",
     refresh: "M20 12a8 8 0 1 1-4-6.93l-1.46-5.46M16 5.07l-5.46 1.46",
     lyrics: "M3 5h18v12h-9l-5 4v-4H3zM7 9h10M7 13h6",
+    pushpin: "M14 2 22 10H19L14 15V20L4 10H9L14 5Z M9 15 2 22",
     pop: "M12 5H4v15h15v-8M11 13 21 3m-7 0h7v7",
     sound: "M3 9h4l6-6v18l-6-6H3zM16 8q4 4 0 8m2-11q7 7 0 14",
     buds: "M4 16v-4a8 8 0 1 1 16 0v4M4 15h2v5H4zm14 0h2v5h-2z",
@@ -179,7 +180,8 @@
       .map((line, i) => {
         const distance = i - index;
         if (Math.abs(distance) > (detached ? 4 : 1)) return "";
-        if (!detached && i === 4) line += ", nghe tiếng gió thổi qua hàng cây và thấy nắng dịu dàng trên vai";
+        if (!detached && i === 4 && !distance)
+          return button("line4", `<span>${line}, nghe tiếng</span><span>gió thổi qua hàng cây</span>`, "", true);
         if (!detached && i === 3 && index === 4) line = lines[2];
         return button(
           "line" + i,
@@ -198,10 +200,10 @@
     symbol("back", "back", t("Bài trước", "Previous track"), 20) +
     symbol("toggle", playing ? "pause" : "play", playing ? t("Tạm dừng", "Pause") : t("Phát", "Play"), 16) +
     symbol("skip", "skip", t("Bài sau", "Next track"), 20);
-  function player(detached) {
-    return `<div class="player">${art()}<div class="track"><b>${tracks[track]}</b><div>${track ? "Halo demo" : "Sơn Tùng M-TP"}</div>
+  function player(detached, wide = false, title = tracks[track]) {
+    return `<div class="player">${art()}<div class="track"><b>${title}</b><div>${track ? "Halo demo" : "Sơn Tùng M-TP"}</div>
     ${seek()}<div class="times"></div><div class="transport">${transport()}
-    ${detached ? "" : button("lyrics", icon("lyrics") + labels().lyrics)}
+    ${detached ? "" : button("lyrics", icon("lyrics", 13) + labels().lyrics, "", wide)}
     </div><div class="sound">${icon("sound")}${volumeBar()}${detached ? icon("sound", 18) : ""}</div></div></div>`;
   }
   function header(left, right = "") {
@@ -391,33 +393,29 @@
     const { view } = state;
     const active = view === "lyrics" ? "music" : view;
     let content;
-    if (view === "music")
-      content =
-        header(
-          spotify,
-          button("speaker", icon("buds") + speakers()[device]) +
-            symbol("floating", "pop", t("Tách trình phát", "Pop out"), 15),
-        ) + player(false);
-    else if (view === "lyrics") {
+    if (active === "music") {
+      const wide = view === "lyrics";
       const title =
-        state.variant === "long"
+        wide && state.variant === "long"
           ? "Một ngày bình yên trên những con đường dài dẫn về thành phố bên kia đồi"
           : tracks[track];
       const body =
         state.variant === "plain"
-          ? `<div class="plain">${[2, 4, 5, 6].map((i) => "<div>" + lines[i] + "</div>").join("")}</div>`
+          ? `<div class="plain">${[2, 4, 5].map((i) => "<div>" + lines[i] + "</div>").join("")}</div>`
           : state.variant === "instrumental"
             ? `<div class="instrumental">${t("Nhạc không lời", "Instrumental")}</div>`
             : lyrics(false);
       content =
         header(
-          button("music", icon("music") + "<span>" + title + "</span>"),
-          button("music", icon("lyrics") + labels().lyrics),
-        ) + body;
+          spotify,
+          button("speaker", icon("buds") + speakers()[device]) +
+            symbol("floating", "pop", t("Tách trình phát", "Pop out"), 15),
+        ) + player(false, wide, title) + (wide ? `<div class="words">${body}</div>` : "");
     } else
       content = { calendar, clip: clipboard, tray, devices, plans: subscriptions, ai: agentList }[view](
         state,
       );
+    const pinLabel = state.islandPinned ? t("Bỏ ghim", "Unpin") : t("Ghim đảo", "Pin island");
     return `<div class="panel">${content}</div><div class="tabs">${visibleTabs(state)
       .map((id) =>
         button(
@@ -427,7 +425,7 @@
           id === active,
         ),
       )
-      .join("")}</div>`;
+      .join("")}</div>${button("island-pin", icon("pushpin"), pinLabel, state.islandPinned)}`;
   }
   const waveform = () =>
     `<i class="wave ${playing ? "playing" : ""}">${[12, 9, 8, 14, 7].map((h) => `<i style="height:${playing ? h : 3}px"></i>`).join("")}</i>`;
@@ -463,12 +461,13 @@
   const hero = $("#island");
   const stories = Array.from(document.querySelectorAll(".example"));
   const surfaces = [hero, ...stories, $("#mini")];
-  const states = ["music", "floating", "clip", "ai", "idle", "osd", "pill"].map((view) => ({
+  const states = ["music", "music", "clip", "ai", "idle", "osd", "pill"].map((view) => ({
     view,
     hasAgents: view === "ai",
     detail: null,
     plan: 0,
     last: "music",
+    islandPinned: false,
   }));
   const expandedView = (v) => tabs.includes(v) || v === "lyrics";
   const detached = (v) => v.startsWith("floating");
@@ -476,7 +475,7 @@
     const { view } = state;
     const full = expandedView(view),
       card = detached(view);
-    const width = full ? 440 : card ? 300 : widths[view] || 352;
+    const width = view === "lyrics" ? 720 : full ? 440 : card ? 300 : widths[view] || 352;
     const height = full
       ? 212
       : card
@@ -497,6 +496,7 @@
           : "transparent");
     const island = el.querySelector(".native");
     island.dataset.view = view;
+    fitStage(el);
     island.className = "native " + (full ? "expanded" : card ? "floating" : "compact");
     island.style.cssText = `width:${width}px;height:${height}px;border-radius:${Math.min(32, height / 2, view === "notification" || card ? 26 : 32)}px;--rim:${rim}`;
     island.innerHTML = full
@@ -562,6 +562,8 @@
             ? t("Thử chuyển tab hoặc thu gọn ↑", "Try switching tabs or collapse ↑")
             : t("Chạm để mở Halo ↑", "Tap to open Halo ↑"),
         );
+    if (states[0].islandPinned && open)
+      $("#hint").innerHTML = button("island-pin", t("Bỏ ghim", "Unpin"));
     if (view === "lyrics") {
       const modes = [
         ["synced", t("Đồng bộ", "Synced")],
@@ -618,18 +620,17 @@
     document.querySelectorAll(".lines").forEach((el) => {
       const i = currentLine(),
         end = lyricTimes[i + 1] || 120;
-      el.style.setProperty(
-        "--sung",
-        Math.max(
-          0,
-          Math.min(
-            100,
-            ((seconds - lyricTimes[i]) / (end - lyricTimes[i])) *
-              100 *
-              (i === 4 && !el.closest(".floating") ? 2 : 1),
-          ),
-        ) + "%",
-      );
+      const progress = Math.max(0, Math.min(1, (seconds - lyricTimes[i]) / (end - lyricTimes[i])));
+      el.style.setProperty("--sung", progress * 100 + "%");
+      // Advance across both rows in reading order, matching the native karaoke clip.
+      const rows = el.querySelectorAll('[aria-pressed="true"] span');
+      if (rows.length > 1) {
+        let remaining = Array.from(rows).reduce((sum, row) => sum + row.offsetWidth, 0) * progress;
+        for (const row of rows) {
+          row.style.setProperty("--sung", Math.max(0, Math.min(row.offsetWidth, remaining)) + "px");
+          remaining -= row.offsetWidth;
+        }
+      }
     });
     document.querySelectorAll(".native time").forEach((el) => (el.textContent = clock()));
   }
@@ -651,6 +652,21 @@
   }
   let hoverTimer,
     closeOnLeave = false;
+  // Temporary previews share one deadline per island. A settled pin has no timer.
+  function finishPreview(el, state) {
+    const view = state.view;
+    clearTimeout(state.doneTimer);
+    state.doneTimer = setTimeout(() => {
+      if (state.view !== view) return;
+      if (view === "download") {
+        state.done = true;
+        el.querySelector(".native").style.setProperty("--rim", "transparent");
+      } else {
+        state.view = state.last;
+        render();
+      }
+    }, { download: 1500, osd: 1600, notification: 4500 }[view]);
+  }
   function activate(key, index = 0, scenario = false) {
     const state = states[index],
       before = state.view,
@@ -658,9 +674,27 @@
     const n = Number(key.slice(-1));
     const prior = el.querySelector(".panel");
     const previousWidths = Array.from(el.querySelectorAll(".tabs button"), (button) => button.offsetWidth);
+    if (state.islandPinned && key === "collapse") return;
     if (!index) {
       clearTimeout(hoverTimer);
       closeOnLeave = false;
+    }
+    if (!scenario && key === "lyrics" && before === "lyrics") key = "music";
+    if (key === "island-pin") {
+      state.islandPinned = !state.islandPinned;
+      render();
+      if (!index && !state.islandPinned) {
+        closeOnLeave = true;
+        if (!island.matches(":hover")) scheduleCollapse();
+      }
+      return;
+    }
+    // A demo banner temporarily covers the selected tab without resetting its contents.
+    if (state.islandPinned && (key === "notification" || key === "osd")) {
+      state.view = key;
+      finishPreview(el, state);
+      render();
+      return;
     }
     if (scenario) {
       state.running = false;
@@ -681,7 +715,7 @@
       track = 0;
       key = "download";
     }
-    if (key === "dock") key = "music";
+    if (key === "dock") key = state.islandPinned ? state.last : "music";
     if (key === "collapse") key = playing ? "pill" : "idle";
     if (key === "expand") {
       if (before === "waiting" || before === "agent") state.running = before === "agent";
@@ -771,11 +805,7 @@
       }
     if (state.view === "download") {
       state.done = false;
-      clearTimeout(state.doneTimer);
-      state.doneTimer = setTimeout(() => {
-        state.done = true;
-        if (state.view === "download") el.querySelector(".native").style.setProperty("--rim", "transparent");
-      }, 1500);
+      finishPreview(el, state);
     }
     render();
     if (reduced.matches) return;
@@ -796,15 +826,26 @@
     if (prior && panel && before !== state.view) {
       const pos = (v) => tabs.indexOf(v === "lyrics" ? "music" : v);
       const dx = Math.sign(pos(state.view) - pos(before)) * 440;
-      if (dx)
-        el.querySelectorAll(".tabs button").forEach((button, i) => {
-          const w = previousWidths[i] || 30;
-          if (w !== button.offsetWidth)
-            button.animate([{ width: w + "px" }, { width: button.offsetWidth + "px" }], {
-              duration: 450,
-              easing: switchTab,
-            });
-        });
+      if (!dx) {
+        if (before === "lyrics") {
+          const words = prior.querySelector(".words");
+          if (words) {
+            words.inert = true;
+            panel.append(words);
+            words.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, fill: "forwards" });
+            setTimeout(() => words.remove(), 500);
+          }
+        }
+        return;
+      }
+      el.querySelectorAll(".tabs button").forEach((button, i) => {
+        const w = previousWidths[i] || 30;
+        if (w !== button.offsetWidth)
+          button.animate([{ width: w + "px" }, { width: button.offsetWidth + "px" }], {
+            duration: 450,
+            easing: switchTab,
+          });
+      });
       prior.inert = true;
       panel.after(prior);
       const options = { duration: 450, easing: switchTab };
@@ -853,12 +894,16 @@
     }
     sync();
   });
+  function fitStage(el) {
+    const style = getComputedStyle(el);
+    const available = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const wide = el.querySelector(".native").dataset.view === "lyrics";
+    (el === hero ? el.parentElement : el).style.setProperty(
+      "--scale", Math.max(0, Math.min(1, (available - 12) / (wide ? 732 : 452))),
+    );
+  }
   const resize = new ResizeObserver((entries) => {
-    for (const { target, contentRect } of entries)
-      (target === hero ? target.parentElement : target).style.setProperty(
-        "--scale",
-        Math.min(1, (contentRect.width - 12) / 452),
-      );
+    for (const { target } of entries) fitStage(target);
   });
   surfaces.forEach((el, i) => {
     el.innerHTML =
@@ -917,13 +962,14 @@
       }, 250);
     }
   });
-  island.addEventListener("pointerleave", () => {
+  function scheduleCollapse() {
     clearTimeout(hoverTimer);
-    if (closeOnLeave)
+    if (closeOnLeave && !states[0].islandPinned)
       hoverTimer = setTimeout(() => {
         if (!island.querySelector(":focus-visible")) activate("collapse");
       }, 350);
-  });
+  }
+  island.addEventListener("pointerleave", scheduleCollapse);
   $(".hero").addEventListener("keydown", (e) => {
     if (e.key === "Escape" && e.target.closest("#play,#scenes")) {
       activate("collapse");
