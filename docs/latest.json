@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "version": "0.4.0",
-  "date": "2026-12-16",
+  "version": "0.4.1",
+  "date": "2026-12-19",
   "notes": {
-    "vi": "- Lời bài hát rộng hơn: bấm \"Lời\" trong Media thì island nới ngang, player thu gọn bên trái, ba dòng lời bên phải. Đổi\n  bài vẫn giữ dạng rộng nếu bài mới có lời.\n- Nút ghim ở cuối thanh tab: đang ghim thì island không thu lại, kể cả khi có cửa sổ toàn màn hình (chỉ trong phiên).\n- Khi đang ghim, thông báo hiện thành viên nhỏ dưới island, tối đa 3 viên chồng nhau; bấm để mở app gửi, × để đóng.\n- Khi đang ghim, agent chờ duyệt (viền cam, ở tới khi duyệt) hoặc xong lượt (dấu ✓) cũng hiện thành viên; bấm để mở\n  terminal của agent.\n- Tab Agent tách làm hai: Gói (hạn mức từng gói, nút ↻ đọc lại) và Agents (danh sách và biểu đồ theo tháng). Viên hạn\n  mức dưới tai island, bật/tắt từng gói.\n- Cài đặt › Agents: heatmap 12 tháng và biểu đồ tháng cho từng agent; agent đang chạy xếp trên cùng.\n- Tuỳ chọn mới Giao diện › Nền mờ dần: nền island mở rộng trong dần về phía dưới (mặc định tắt).\n- \"+ Thêm app\" đánh dấu \"mới\" cho app nghe nhạc vừa cài.\n- Sửa: bấm agent trong Orca mở nhầm cửa sổ Cài đặt Halo (Linux); hàng đầu và cuối danh sách bị tối khi cuộn; tai chờ\n  duyệt không tắt sau khi duyệt trong một số phiên; thư mục Grok hiện sai.",
-    "en": "- Wider lyrics: press \"Lyrics\" in Media and the island widens, with a compact player on the left and three lyric lines\n  on the right. It stays wide across track changes when the new track has lyrics.\n- A pin button at the end of the tab bar: while pinned, the island stays open, even over fullscreen windows (for the\n  current session).\n- While pinned, notifications appear as small pills under the island, up to three stacked; click one to open its\n  app, × to close it.\n- While pinned, an agent waiting for approval (orange ring, stays until approved) or finishing a turn (✓) shows as a\n  pill too; click it to open the agent's terminal.\n- The Agent tab is split in two: Plans (quota per plan, ↻ to refresh) and Agents (the list and monthly charts). A\n  quota pill sits under the island's ears, with a switch per plan.\n- Settings › Agents: a 12-month heatmap and a monthly chart per agent; running agents are listed first.\n- New option Appearance › Fade background: the expanded island fades towards the bottom (off by default).\n- \"+ Add app\" marks newly installed music apps as \"new\".\n- Fixed: clicking an agent in Orca raised Halo's Settings window (Linux); the first and last rows darkened while\n  scrolling; an approval ear sometimes stayed after approving; Grok's folder was shown wrong."
+    "vi": "- Tab mới Hệ thống (sau Thiết bị): trang Tổng quan có CPU, RAM, ổ đĩa, mạng; trang App liệt kê 8 app ăn RAM nhất kèm\n  logo. Bấm một app để Mở, Đóng hoặc Buộc tắt (bấm hai lần để xác nhận). Agent chạy trong terminal hiện thành một hàng\n  riêng có logo. Chỉ đo khi tab đang mở; bật/tắt trong Cài đặt › Module › Hệ thống.\n- Đèn riêng tư: khi có app dùng camera hoặc micro, một nút tròn hiện cạnh island. Bấm nút micro để tắt/bật micro, bấm\n  nút camera để mở app đang dùng. Bật/tắt trong Cài đặt › Module › Đèn riêng tư.\n- Island mở rộng có header cố định: ngày bên trái, đồng hồ ở giữa, wifi · Bluetooth · pin bên phải. Chỉ phần nội dung\n  tab trượt khi chuyển tab.\n- Cài đặt › Giao diện › Chuyển động có ba chế độ: Hiệu năng (nhẹ máy nhất), Cân bằng (tối đa 120 khung / s) và Hiệu\n  ứng (theo tần số màn hình, có nảy và mờ dần). Chuyển tab mượt hơn.",
+    "en": "- New System tab (after Devices): an Overview page with CPU, RAM, disk and network, and an Apps page with the 8 apps\n  using the most RAM, with their logos. Click an app to Open, End or Force quit it (press twice to confirm). Agents\n  running in a terminal get their own row with a logo. It only measures while the tab is open; switch it in Settings ›\n  Modules › System.\n- Privacy indicator: while an app uses the camera or microphone, a round button appears beside the island. Click the\n  mic button to mute or unmute the mic, the camera button to open the app using it. Switch it in Settings › Modules ›\n  Privacy indicator.\n- The expanded island has a fixed header: the date on the left, the clock in the middle, wifi · Bluetooth · battery on\n  the right. Only the tab content slides when you switch tabs.\n- Settings › Appearance › Motion has three modes: Performance (lightest), Balanced (up to 120 fps) and Effects (full\n  refresh rate, with bounce and fades). Tab switching is smoother."
   },
-  "page": "https://github.com/juliuss1907/halo-releases/releases/tag/v0.4.0",
+  "page": "https://github.com/juliuss1907/halo-releases/releases/tag/v0.4.1",
   "assets": {
     "linux-x86_64-appimage": {
       "name": "Halo-x86_64.AppImage",
-      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.4.0/Halo-x86_64.AppImage",
-      "size": 10902008,
-      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMv0o1JCBo9/sDVIOjnIQUb2qvyz+Mq4cwXejSDE2eAtUFlc1sQ5M9Qk71E/9CclyK/tS38F2nGovTI8pVnCQDVQQ=\ntrusted comment: halo 0.4.0 linux-x86_64-appimage\nKCfkiwiwZ0OLkcB0EOPS/68830gzNXnkBIioseEkQ1GrLWjKTVXIBfNrzVcHTyqjmBQFG0k4EzvYGnbWGOv+Dg==\n"
+      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.4.1/Halo-x86_64.AppImage",
+      "size": 11389432,
+      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMv7vWehrYkVmlRowJN9eVclDd+OyBN0TVPmkwkSm52Y7F9eZPU64vpeuCHYu/0lNnh57/z8dwhvw/ggv3lq8IrAo=\ntrusted comment: halo 0.4.1 linux-x86_64-appimage\nzTT+WuvEVC50BXVy3g/pxUKjcOuNGetoNmNCncxJpK1pNll5JVqoNZ7IgJo/EWnAVonwb81siS08FfWOOjYZAA==\n"
     },
     "windows-x86_64-exe": {
       "name": "halo-x86_64-windows.exe",
-      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.4.0/halo-x86_64-windows.exe",
-      "size": 16243712,
-      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMv5dcaGG/r+y7PbFmWwerEwufpT59iC/RJDh2Wz3NqdCrpzq8L5Y3QYH7PM0NcMu1wDyKc7E1FQPE5DeRbDtZbww=\ntrusted comment: halo 0.4.0 windows-x86_64-exe\nmDES+J41iP1it9Yu5XBT8G5bk3pAOUoEkRPZv2/Rt21L6fnGvkKjw83/L4WNJ+v51/mdx6+N1KBhupDdrtvbDA==\n"
+      "url": "https://github.com/juliuss1907/halo-releases/releases/download/v0.4.1/halo-x86_64-windows.exe",
+      "size": 16547840,
+      "minisig": "untrusted comment: signature from minisign secret key\nRUSqI1PgUVzMv1aDYXVqj+XbiziXQEtsYXAEUqwDjAaCxYHw5a8qS69YZX1sCGoyOVZOP2RUNpiifUffAGMga/T2rCL1rYeHwwk=\ntrusted comment: halo 0.4.1 windows-x86_64-exe\nrMLFa7EJa+k5BHOqCAIjQN9hYi1yvuK0cTDvrbFpBruue7O+c2WMaPUAdR6z0+RqO9U9zKFpFPUWjb3wnXkoCQ==\n"
     }
   }
 }
